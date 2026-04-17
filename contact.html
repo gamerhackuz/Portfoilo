@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Professional developer bilan bog'lanish. Telegram, Instagram, Email orqali xabar yuboring."/>
+  <title>Contact | Professional Developer</title>
+  
+  <!-- Mavjud style.css ga bog'langan -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Mustaqil sahifa uchun minimal layout sozlamasi (style.css ni o'zgartirmasdan) -->
+  <style>
+    .contact-page {
+      min-height: 100vh;
+      padding: 120px 20px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .contact-page .glass-panel {
+      width: 100%;
+      max-width: 1300px;
+    }
+    /* Mobil menyu uchun fallback */
+    @media (max-width: 768px) {
+      .nav-menu { display: none; flex-direction: column; background: var(--bg-secondary); padding: 20px; border-radius: 0 0 24px 24px; transform: translateY(-150%); transition: var(--transition-smooth); }
+      .nav-menu.active { display: flex; transform: translateY(0); }
+      .nav-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Orqa fon animatsiyasi -->
+  <div class="bg-premium">
+    <div class="glass-orb orb-1"></div>
+    <div class="glass-orb orb-2"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- Navigatsiya -->
+  <nav class="nav-glass">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">GAMER HACK  <span class="logo-accent">  Mosa</span></span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Bosh sahifa</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="skills.html" class="nav-link">Skills</a></li>
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Asosiy Content -->
+  <main class="contact-page">
+    <div class="glass-panel">
+      <h2 class="section-title">
+        <span class="title-icon">◈</span>
+        Bog'lanish / Contact
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 40px; font-size: 1.1rem; max-width: 700px;">
+        Loyihangiz bormi? G'oyangizni hayotga tatbiq etishda yordam berishga tayyorman. Quyidagi usullardan birini tanlang yoki formani to'ldiring.
+      </p>
+
+      <div class="contact-layout">
+        
+        <!-- Chap taraf: Aloqa kanallari -->
+        <div class="contact-methods">
+          <a href="https://t.me/gamer_hack" target="_blank" class="contact-card glass-subpanel">
+            <div class="contact-icon"><i class="fab fa-telegram-plane"></i></div>
+            <div class="contact-info">
+              <h4>Telegram</h4>
+              <p>@gamer_hack</p>
+              <span class="contact-status">● Online</span>
+            </div>
+            <i class="fas fa-chevron-right contact-arrow"></i>
+          </a>
+          
+          <a href="https://instagram.com/flackbyte.uz" target="_blank" class="contact-card glass-subpanel">
+            <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+            <div class="contact-info">
+              <h4>Instagram</h4>
+              <p>@FlackByte.Uz</p>
+              <span class="contact-status">● Active</span>
+            </div>
+            <i class="fas fa-chevron-right contact-arrow"></i>
+          </a>
+          
+          <a href="mailto:sadullayevmusobek12@gmail.com" class="contact-card glass-subpanel">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-info">
+              <h4>Email</h4>
+              <p>sadullayevmusobek12@gmail.com</p>
+              <span class="contact-status">● Javob &lt; 2 soat</span>
+            </div>
+            <i class="fas fa-chevron-right contact-arrow"></i>
+          </a>
+
+          <!-- Ish jarayoni -->
+          <div class="contact-extra glass-subpanel">
+            <h4><i class="fas fa-route"></i> Ish Jarayoni</h4>
+            <ul class="process-list">
+              <li><i class="fas fa-check-circle"></i> 1. Talablarni tahlil qilish</li>
+              <li><i class="fas fa-check-circle"></i> 2. Texnik yechim & Narx</li>
+              <li><i class="fas fa-check-circle"></i> 3. Rivojlantirish & Test</li>
+              <li><i class="fas fa-check-circle"></i> 4. Deploy & Qo'llab-quvvatlash</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- O'ng taraf: Aloqa Formasi -->
+        <form class="contact-form glass-subpanel" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">To'liq Ismingiz</label>
+              <input type="text" id="name" name="name" class="input-glass" required placeholder="Ism Familiya"/>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="input-glass" required placeholder="email@example.com"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Telefon (Ixtiyoriy)</label>
+              <input type="tel" id="phone" name="phone" class="input-glass" placeholder="+998 90 123 45 67"/>
+            </div>
+            <div class="form-group">
+              <label for="subject">Mavzu</label>
+              <select id="subject" name="subject" class="input-glass">
+                <option value="">Tanlang...</option>
+                <option value="new-project">🚀 Yangi Loyiha</option>
+                <option value="collab">🤝 Hamkorlik</option>
+                <option value="bug">🐛 Texnik Muammo</option>
+                <option value="consultation">💼 Konsultatsiya</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="budget">Taxminiy Byudjet (Ixtiyoriy)</label>
+            <select id="budget" name="budget" class="input-glass">
+              <option value="">Ko'rsatilmagan</option>
+              <option value="small">$50 - $300</option>
+              <option value="medium">$300 - $1,000</option>
+              <option value="large">$1,000 - $5,000</option>
+              <option value="enterprise">$5,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Loyiha Tavsifi</label>
+            <textarea id="message" name="message" class="input-glass" rows="6" required placeholder="Loyiha haqida qisqacha, kerakli funksiyalar, muddat..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-premium btn-full">
+            <span>Xabarni Yuborish</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+          <p class="form-note"><i class="fas fa-shield-alt"></i> Ma'lumotlaringiz shifrlangan holda saqlanadi. 24 soat ichida javob beriladi.</p>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-glass">
+    <div class="footer-content">
+      <p>&copy; <span id="year"></span> Professional Developer Portfolio. Barcha huquqlar himoyalangan.</p>
+      <div class="footer-social">
+        <a href="https://github.com/gamerhackuz" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://t.me/unknownchat2" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress">
+    <div class="scroll-bar"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <!-- Mustaqil sahifa uchun qo'shimcha skript (form validatsiya & menyu) -->
+  <script>
+    // Mobil menyu toggle
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.querySelector('.nav-menu');
+    toggle?.addEventListener('click', () => menu.classList.toggle('active'));
+
+    // Forma yuborish animatsiyasi
+    document.getElementById('contactForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yuborilmoqda...'; 
+      btn.disabled = true;
+      
+      await new Promise(r => setTimeout(r, 1800));
+      
+      btn.innerHTML = '<i class="fas fa-check"></i> Muvaffaqiyatli yuborildi!';
+      btn.style.background = 'linear-gradient(135deg, #8fd69a, #6dc6a8)';
+      e.target.reset();
+      
+      setTimeout(() => { 
+        btn.innerHTML = original; 
+        btn.style.background = ''; 
+        btn.disabled = false; 
+      }, 3000);
+    });
+
+    // Yilni avtomatik yangilash
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

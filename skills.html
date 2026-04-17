@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Professional developer texnik ko'nikmalari: Backend, Database, Telegram, Unity, Frontend, API."/>
+  <title>Skills | Professional Developer</title>
+
+  <!-- Mavjud style.css ga bog'langan -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Mustaqil sahifa uchun minimal layout (style.css ni o'zgartirmasdan) -->
+  <style>
+    .skills-page {
+      min-height: 100vh;
+      padding: 120px 20px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .skills-page .glass-panel {
+      width: 100%;
+      max-width: 1300px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+      margin-bottom: 35px;
+    }
+
+    /* Skill Category Enhancements */
+    .skill-category {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-category::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 4px; height: 0;
+      background: var(--gradient-premium);
+      transition: height 0.6s ease;
+    }
+    .skill-category:hover::before { height: 100%; }
+
+    .skill-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 22px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .skill-icon { font-size: 1.4rem; color: var(--accent-primary); }
+    .skill-header h3 { font-size: 1.2rem; font-weight: 600; color: var(--text-primary); }
+
+    .skill-list { display: flex; flex-direction: column; gap: 18px; }
+    .skill-item { display: flex; flex-direction: column; gap: 8px; }
+    .skill-name {
+      font-size: 0.95rem; color: var(--text-secondary);
+      display: flex; justify-content: space-between; font-weight: 500;
+    }
+    .skill-name .skill-percent { color: var(--accent-secondary); font-weight: 600; }
+    .skill-bar {
+      height: 8px; background: rgba(255,255,255,0.12);
+      border-radius: 100px; overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%; background: var(--gradient-premium);
+      border-radius: 100px; width: 0; transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .skill-fill::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2.5s infinite;
+    }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+    /* Tools Cloud */
+    .tools-section { padding: 28px; margin-bottom: 35px; }
+    .tools-section h3 {
+      font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .tools-section p { color: var(--text-muted); margin-bottom: 18px; }
+    .tools-cloud { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tool-tag {
+      padding: 10px 18px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border); border-radius: 100px;
+      color: var(--text-secondary); font-size: 0.95rem; font-weight: 500;
+      transition: var(--transition-smooth); cursor: default;
+    }
+    .tool-tag:hover {
+      background: rgba(232,232,240,0.15); border-color: var(--accent-primary);
+      color: var(--accent-primary); transform: translateY(-3px);
+    }
+
+    /* Methodology Note */
+    .methodology-note {
+      padding: 24px; background: rgba(100,200,120,0.08);
+      border: 1px solid rgba(100,200,120,0.25); border-radius: 18px;
+    }
+    .methodology-note h4 { color: #8fd69a; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .methodology-note p { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.7; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-menu { display: none; flex-direction: column; background: var(--bg-secondary); padding: 20px; border-radius: 0 0 24px 24px; transform: translateY(-150%); transition: var(--transition-smooth); }
+      .nav-menu.active { display: flex; transform: translateY(0); }
+      .nav-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Orqa fon animatsiyasi -->
+  <div class="bg-premium">
+    <div class="glass-orb orb-1"></div>
+    <div class="glass-orb orb-2"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- Navigatsiya -->
+  <nav class="nav-glass">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">GAMER HACK  <span class="logo-accent">  Mosa</span></span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html#home" class="nav-link">Bosh sahifa</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="skills.html" class="nav-link active">Skills</a></li>
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Asosiy Content -->
+  <main class="skills-page">
+    <div class="glass-panel">
+      <h2 class="section-title">
+        <span class="title-icon">◈</span>
+        Professional Ko'nikmalar / Skills
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 35px; font-size: 1.1rem; max-width: 750px;">
+        Har bir texnologiya — real loyihalarda sinovdan o'tgan. Pastda chuqurlik darajasi va asboblar ko'rsatilgan.
+      </p>
+
+      <!-- Skills Grid -->
+      <div class="skills-grid">
+
+        <!-- 1. Backend & Server -->
+        <article class="skill-category glass-subpanel">
+          <div class="skill-header">
+            <i class="fas fa-server skill-icon"></i>
+            <h3>Backend & Server</h3>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item"><div class="skill-name"><span>Node.js / Express</span><span class="skill-percent">95%</span></div><div class="skill-bar"><div class="skill-fill" data-level="95"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Python / FastAPI</span><span class="skill-percent">90%</span></div><div class="skill-bar"><div class="skill-fill" data-level="90"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>REST / GraphQL API</span><span class="skill-percent">92%</span></div><div class="skill-bar"><div class="skill-fill" data-level="92"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Docker / Kubernetes</span><span class="skill-percent">85%</span></div><div class="skill-bar"><div class="skill-fill" data-level="85"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>WebSocket / Socket.io</span><span class="skill-percent">88%</span></div><div class="skill-bar"><div class="skill-fill" data-level="88"></div></div></div>
+          </div>
+        </article>
+
+        <!-- 2. Database & Storage -->
+        <article class="skill-category glass-subpanel">
+          <div class="skill-header">
+            <i class="fas fa-database skill-icon"></i>
+            <h3>Database & Storage</h3>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item"><div class="skill-name"><span>PostgreSQL / MySQL</span><span class="skill-percent">93%</span></div><div class="skill-bar"><div class="skill-fill" data-level="93"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>MongoDB / Mongoose</span><span class="skill-percent">90%</span></div><div class="skill-bar"><div class="skill-fill" data-level="90"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Redis / Caching</span><span class="skill-percent">87%</span></div><div class="skill-bar"><div class="skill-fill" data-level="87"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Firebase / Firestore</span><span class="skill-percent">85%</span></div><div class="skill-bar"><div class="skill-fill" data-level="85"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>AWS S3 / Cloud</span><span class="skill-percent">82%</span></div><div class="skill-bar"><div class="skill-fill" data-level="82"></div></div></div>
+          </div>
+        </article>
+
+        <!-- 3. Telegram & Automation -->
+        <article class="skill-category glass-subpanel">
+          <div class="skill-header">
+            <i class="fas fa-robot skill-icon"></i>
+            <h3>Telegram & Automation</h3>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item"><div class="skill-name"><span>Telegram Bot API</span><span class="skill-percent">98%</span></div><div class="skill-bar"><div class="skill-fill" data-level="98"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Pyrogram / Telethon</span><span class="skill-percent">95%</span></div><div class="skill-bar"><div class="skill-fill" data-level="95"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Userbots Development</span><span class="skill-percent">92%</span></div><div class="skill-bar"><div class="skill-fill" data-level="92"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>RPA / Selenium</span><span class="skill-percent">88%</span></div><div class="skill-bar"><div class="skill-fill" data-level="88"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Auto-Message Systems</span><span class="skill-percent">90%</span></div><div class="skill-bar"><div class="skill-fill" data-level="90"></div></div></div>
+          </div>
+        </article>
+
+        <!-- 4. Frontend & UI -->
+        <article class="skill-category glass-subpanel">
+          <div class="skill-header">
+            <i class="fas fa-code skill-icon"></i>
+            <h3>Frontend & UI</h3>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item"><div class="skill-name"><span>HTML5 / CSS3 / SCSS</span><span class="skill-percent">94%</span></div><div class="skill-bar"><div class="skill-fill" data-level="94"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>JavaScript / TypeScript</span><span class="skill-percent">91%</span></div><div class="skill-bar"><div class="skill-fill" data-level="91"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Responsive Design</span><span class="skill-percent">93%</span></div><div class="skill-bar"><div class="skill-fill" data-level="93"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Glassmorphism UI</span><span class="skill-percent">96%</span></div><div class="skill-bar"><div class="skill-fill" data-level="96"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Animations / GSAP</span><span class="skill-percent">85%</span></div><div class="skill-bar"><div class="skill-fill" data-level="85"></div></div></div>
+          </div>
+        </article>
+
+        <!-- 5. Unity 3D Development -->
+        <article class="skill-category glass-subpanel">
+          <div class="skill-header">
+            <i class="fas fa-gamepad skill-icon"></i>
+            <h3>Unity 3D Development</h3>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item"><div class="skill-name"><span>C# / Unity Scripting</span><span class="skill-percent">92%</span></div><div class="skill-bar"><div class="skill-fill" data-level="92"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Multiplayer / Photon</span><span class="skill-percent">87%</span></div><div class="skill-bar"><div class="skill-fill" data-level="87"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>UI / UX for Games</span><span class="skill-percent">90%</span></div><div class="skill-bar"><div class="skill-fill" data-level="90"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>In-App Purchases</span><span class="skill-percent">88%</span></div><div class="skill-bar"><div class="skill-fill" data-level="88"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>3D Integration</span><span class="skill-percent">83%</span></div><div class="skill-bar"><div class="skill-fill" data-level="83"></div></div></div>
+          </div>
+        </article>
+
+        <!-- 6. API & Payment -->
+        <article class="skill-category glass-subpanel">
+          <div class="skill-header">
+            <i class="fas fa-plug skill-icon"></i>
+            <h3>API & Payment Integration</h3>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item"><div class="skill-name"><span>Payme / Click API</span><span class="skill-percent">94%</span></div><div class="skill-bar"><div class="skill-fill" data-level="94"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Stripe / PayPal</span><span class="skill-percent">89%</span></div><div class="skill-bar"><div class="skill-fill" data-level="89"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>OAuth 2.0 / JWT</span><span class="skill-percent">91%</span></div><div class="skill-bar"><div class="skill-fill" data-level="91"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>Webhook Systems</span><span class="skill-percent">93%</span></div><div class="skill-bar"><div class="skill-fill" data-level="93"></div></div></div>
+            <div class="skill-item"><div class="skill-name"><span>3rd Party API</span><span class="skill-percent">95%</span></div><div class="skill-bar"><div class="skill-fill" data-level="95"></div></div></div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Tools & Technologies Cloud -->
+      <div class="tools-section glass-subpanel">
+        <h3><i class="fas fa-toolbox" style="color: var(--accent-secondary);"></i> Qo'shimcha Asboblar & DevOps</h3>
+        <p>Kundalik ish jarayonida ishlatiladigan qo'shimcha texnologiyalar va platformalar.</p>
+        <div class="tools-cloud">
+          <span class="tool-tag">Git / GitHub</span>
+          <span class="tool-tag">Linux / Bash</span>
+          <span class="tool-tag">Nginx / Apache</span>
+          <span class="tool-tag">Postman / Insomnia</span>
+          <span class="tool-tag">Figma</span>
+          <span class="tool-tag">Vercel / Netlify</span>
+          <span class="tool-tag">DigitalOcean / Hetzner</span>
+          <span class="tool-tag">CI/CD Pipelines</span>
+          <span class="tool-tag">Jira / Notion</span>
+          <span class="tool-tag">VS Code / PyCharm</span>
+          <span class="tool-tag">Ngrok / LocalTunnel</span>
+          <span class="tool-tag">Cron / Systemd</span>
+        </div>
+      </div>
+
+      <!-- Professional Note -->
+      <div class="methodology-note glass-subpanel">
+        <h4><i class="fas fa-lightbulb"></i> Ishlash Falsafasi</h4>
+        <p>
+          "Texnologiya — bu vosita, yechim emas. Men har doim <strong>masshtablilik</strong>, <strong>o'qilishi oson kod</strong> va <strong>foydalanuvchi tajribasi</strong> ni birinchi o'ringa qo'yaman. Yangi kutubxonani o'rganishdan ko'ra, mavjud vositalarni maksimal samarali ishlatishni afzal ko'raman."
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-glass">
+    <div class="footer-content">
+      <p>&copy; <span id="year"></span> Professional Developer Portfolio. Barcha huquqlar himoyalangan.</p>
+      <div class="footer-social">
+        <a href="https://github.com/gamerhackuz" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://t.me/unknownchat2" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress">
+    <div class="scroll-bar"></div>
+  </div>
+
+  <!-- Skriptlar -->
+  <script src="script.js"></script>
+  <script>
+    // Mobil menyu
+    document.querySelector('.nav-toggle')?.addEventListener('click', () => {
+      document.querySelector('.nav-menu').classList.toggle('active');
+    });
+
+    // Progress bar animatsiyasi (sahifa yuklanganda)
+    const animateSkillBars = () => {
+      const fills = document.querySelectorAll('.skill-fill');
+      fills.forEach((fill, i) => {
+        const level = fill.dataset.level || '85';
+        // Har bir bar uchun ozgina kechiktirish (stagger effect)
+        setTimeout(() => {
+          fill.style.width = `${level}%`;
+        }, i * 80);
+      });
+    };
+
+    // IntersectionObserver orqali ko'ringanda animatsiya
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateSkillBars();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    observer.observe(document.querySelector('.skills-grid'));
+
+    // Yilni avtomatik yangilash
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
